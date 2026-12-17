@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Semester of Growth - Farsya Ridho Sabillatuloh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="presentation">
+    <div class="frame-border"></div>
+
+    <div class="slides-container" id="slidesContainer">
+      <!-- SLIDE 1: COVER -->
+      <section class="slide slide-1 active">
+        <div class="top-logo logo-box">
+            <img src="logo ais.jpg" alt="AIS Logo" class="logo-image" />
+        </div>
+
+        <div class="hero-content">
+          <p class="eyebrow">Semester Report Presentation</p>
+          <h1 class="title-serif hero-title">A Semester<br><em>of Growth</em></h1>
+
+          <div class="student-info">
+            <div class="student-name">FARSYA RIDHO SABILLATULOH</div>
+            <div class="school-name">ALHIDAYAH INTERNATIONAL SCHOOL</div>
+          </div>
+        </div>
+
+        <img
+          class="hero-person"
+          src="Ori.png"
+          alt="Farsya Ridho Sabillatuloh"
+        />
+      </section>
+
+      <!-- SLIDE 2: ACADEMIC REPORT (6 SUBJECTS) -->
+      <section class="slide">
+        <div class="split-header">
+          <div>
+            <p class="eyebrow">Academic Progress</p>
+            <h2 class="title-serif section-title-left">My <em>Academic Report</em></h2>
+          </div>
+          <p class="click-hint">Click any card to inspect or open full notes</p>
+        </div>
+
+        <div class="split-layout">
+          <div class="subjects-grid six-subjects" id="subjectsGrid"></div>
+
+          <aside class="detail-panel" id="academicPreview">
+            <span class="preview-tag">SUBJECT OVERVIEW</span>
+            <h3 id="previewTitle">Subject 01</h3>
+            <div class="preview-score" id="previewScore">--</div>
+            <p class="preview-desc" id="previewDesc">
+              Select a subject card to view key topics, progress, and semester notes.
+            </p>
+            <div class="preview-meta" id="previewMeta">
+              <span>Focus Area: -</span>
+              <span>Short Insight: Optional note</span>
+            </div>
+            <button class="open-modal-btn" id="openAcademicModalBtn">Open Full Details ↗</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: TECHNICAL LEARNING (NO FIREBASE & HOSTING, NEW LAYOUT) -->
+      <section class="slide">
+        <div class="split-header">
+          <div>
+            <p class="eyebrow">Technical Learning</p>
+            <h2 class="title-serif section-title-left">What I <em>Have Learned</em></h2>
+          </div>
+          <p class="click-hint">Click a skill item to see details &amp; practice notes</p>
+        </div>
+
+        <div class="tech-split-layout">
+          <div class="skills-list" id="skillsList"></div>
+
+          <aside class="detail-panel tech-panel" id="techPreview">
+            <span class="preview-tag">TECHNICAL STACK</span>
+            <h3 id="techPreviewTitle">CMD</h3>
+            <div class="preview-score" id="techPreviewLevel">Command Line Interface</div>
+            <p class="preview-desc" id="techPreviewDesc">
+              Click any skill on the left to read what I practiced and open the detailed modal.
+            </p>
+            <button class="open-modal-btn" id="openTechModalBtn">View Skill Breakdown ↗</button>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: WORSHIP REPORT (NEW BAR LAYOUT) -->
+      <section class="slide">
+        <p class="eyebrow">Consistency in Worship</p>
+        <h2 class="title-serif section-title">My <em>Worship Report</em></h2>
+        <div class="divider"></div>
+        <p class="worship-subtitle">Jamaah attendance throughout the semester</p>
+
+        <div class="worship-layout">
+          <div class="bars-container" id="barsContainer"></div>
+
+          <div class="sunnah-card-vertical">
+            <div class="sunnah-icon">☾</div>
+            <div class="sunnah-number" id="sunnahNumber">3×</div>
+            <h4>SUNNAH PRAYERS</h4>
+            <p id="sunnahDesc">Average of 3 sunnah prayers per day</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: SELF DEVELOPMENT (NEW CARD LAYOUT) -->
+      <section class="slide">
+        <p class="eyebrow">Self Development</p>
+        <h2 class="title-serif section-title">My <em>Growth at AIS</em></h2>
+        <div class="divider"></div>
+
+        <blockquote class="growth-quote">
+          "Every challenge pushed me to adapt, and every step helped me become a better version of myself."
+        </blockquote>
+
+        <div class="growth-cards-grid">
+          <div class="growth-card">
+            <span class="card-index">01</span>
+            <p>More confident speaking in front of others</p>
+          </div>
+          <div class="growth-card">
+            <span class="card-index">02</span>
+            <p>Easier to connect and communicate with peers</p>
+          </div>
+          <div class="growth-card">
+            <span class="card-index">03</span>
+            <p>More independent in managing daily routines</p>
+          </div>
+          <div class="growth-card">
+            <span class="card-index">04</span>
+            <p>Able to adapt and thrive in a boarding environment</p>
+          </div>
+          <div class="growth-card">
+            <span class="card-index">05</span>
+            <p>Sharper focus and clearer decision-making</p>
+          </div>
+          <div class="growth-card">
+            <span class="card-index">06</span>
+            <p>More willing to step up and take responsibility</p>
+          </div>
+        </div>
+
+        <div class="badges-row">
+          <div class="badge-btn">👥 LEADING SMALL LEARNING GROUPS</div>
+          <div class="badge-btn">☆ SERVING AS AN IMAM FOR PRAYERS</div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: BEYOND THE CLASSROOM (NEW SHOWCASE LAYOUT) -->
+      <section class="slide">
+        <p class="eyebrow">My AIS Experience</p>
+        <h2 class="title-serif section-title">Beyond the <em>Classroom</em></h2>
+        <div class="divider"></div>
+
+        <div class="classroom-showcase">
+          <div class="photo-frame">
+            <img
+              class="classroom-photo"
+              src="https://via.placeholder.com/300x360/0d1019/a6e3f5?text=Activity+Photo"
+              alt="AIS Activities"
+            />
+            <span class="photo-caption">SEMESTER HIGHLIGHTS &amp; EVENTS</span>
+          </div>
+
+          <div class="activities-pills">
+            <div class="activity-pill"><span>01</span> Alhidayah Berdaya</div>
+            <div class="activity-pill"><span>02</span> Alhidayah Menyapa</div>
+            <div class="activity-pill"><span>03</span> Alhidayah Cooking</div>
+            <div class="activity-pill"><span>04</span> Booktalk</div>
+            <div class="activity-pill"><span>05</span> Mission Impossible</div>
+            <div class="activity-pill"><span>06</span> Coconut Cup</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: THANK YOU (NEW CENTERED CARD LAYOUT) -->
+      <section class="slide slide-7">
+        <div class="closing-card">
+          <div class="logo-box">
+             <img src="logo ais.jpg" alt="AIS Logo" class="logo-image" />
+          </div>
+
+          <h2 class="title-serif thank-title">Thank <em>You</em></h2>
+          <p class="thank-sub">Every lesson, every challenge, and every step has helped me grow.</p>
+
+          <div class="credit">
+            <div class="name">FARSYA RIDHO SABILLATULOH</div>
+            <div class="school">ALHIDAYAH INTERNATIONAL SCHOOL</div>
+          </div>
+
+          <button class="restart-btn" id="restartBtn">↻ RESTART PRESENTATION</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- MODAL FOR DETAILED EXPLANATION -->
+    <div class="modal-backdrop" id="infoModal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <button class="modal-close" id="closeModalBtn" title="Close">✕</button>
+        <span class="modal-badge" id="modalBadge">DETAILS</span>
+        <h3 class="modal-title" id="modalTitle">Title</h3>
+        <div class="modal-highlight" id="modalHighlight">--</div>
+        <p class="modal-body" id="modalBody">Detailed explanation appears here.</p>
+        <div class="modal-notes" id="modalNotes"></div>
+      </div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="controls">
+      <div class="page-indicator" id="pageIndicator">01 <span>/ 07</span></div>
+      <div class="hint-text">ARROW KEYS / SWIPE TO NAVIGATE</div>
+      <div class="nav-buttons">
+        <button class="nav-btn" id="prevBtn" title="Previous Slide">‹</button>
+        <button class="nav-btn" id="fullscreenBtn" title="Toggle Fullscreen">⛶</button>
+        <button class="nav-btn" id="nextBtn" title="Next Slide">›</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

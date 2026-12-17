@@ -1,0 +1,875 @@
+:root {
+  --bg-dark: #07090f;
+  --bg-surface: #0c101b;
+  --bg-glow: rgba(56, 189, 248, 0.12);
+  --accent: #38bdf8;
+  --accent-hover: #7dd3fc;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --text-light: #f1f5f9;
+  --text-muted: rgba(241, 245, 249, 0.68);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --card-bg: rgba(12, 16, 27, 0.88);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  user-select: none;
+}
+
+/* Dark Background + Subtle Grid */
+.presentation {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 75% 35%, var(--bg-glow) 0%, transparent 48%),
+    linear-gradient(180deg, #080b14 0%, #05070c 100%);
+  overflow: hidden;
+}
+
+.presentation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.frame-border {
+  position: fixed;
+  inset: 24px;
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Slides */
+.slides-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 56px 80px 76px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(40px);
+  transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.slide.prev {
+  transform: translateX(-40px);
+}
+
+/* Typography */
+.eyebrow {
+  font-size: 0.76rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.title-serif {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: var(--text-light);
+  line-height: 1.1;
+}
+
+.title-serif em {
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.section-title {
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.section-title-left {
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  text-align: left;
+}
+
+.click-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.divider {
+  width: 84px;
+  height: 2px;
+  background-color: var(--accent);
+  border-radius: 2px;
+  margin: 0 auto 26px;
+}
+
+/* Logo Box */
+.logo-box {
+  width: 62px;
+  height: 62px;
+  background: #f8fafc;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.logo-box img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+}
+
+.logo-placeholder {
+  color: #07090f;
+  font-weight: 800;
+  font-size: 0.95rem;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.logo-placeholder small {
+  font-size: 6.5px;
+  font-weight: 600;
+}
+
+/* ==================== SLIDE 1: COVER ==================== */
+.slide-1 {
+  align-items: flex-start;
+  justify-content: center;
+  padding: 60px 10%;
+}
+
+.slide-1 .top-logo {
+  position: absolute;
+  top: 28px;
+  left: 32px;
+}
+
+.slide-1 .hero-content {
+  margin-top: 32px;
+  position: relative;
+  z-index: 3;
+}
+
+.slide-1 .hero-title {
+  font-size: clamp(3.4rem, 8vw, 6.8rem);
+  margin-bottom: 42px;
+  text-shadow: 0 14px 34px rgba(0, 0, 0, 0.65);
+}
+
+.slide-1 .student-name {
+  font-size: 1rem;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-light);
+}
+
+.slide-1 .school-name {
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+}
+
+.slide-1 .hero-person {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 340px;
+  height: 460px;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.72);
+  filter: grayscale(100%) contrast(1.12);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ==================== SLIDE 2: ACADEMIC REPORT ==================== */
+.split-header {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 1120px;
+  align-items: stretch;
+}
+
+.subjects-grid.six-subjects {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.subject-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 18px;
+  position: relative;
+  min-height: 132px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.25s, transform 0.25s, background 0.25s;
+}
+
+.subject-card:hover,
+.subject-card.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-3px);
+}
+
+.subject-card .num {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: 'Playfair Display', serif;
+}
+
+.subject-card h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-light);
+  padding-right: 24px;
+}
+
+.subject-card .score {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 8px 0 6px;
+}
+
+.subject-card .insight {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Detail Panel */
+.detail-panel {
+  background: var(--bg-surface);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 14px;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+}
+
+.preview-tag {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.detail-panel h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.65rem;
+  margin-top: 8px;
+  color: var(--text-light);
+}
+
+.preview-score {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 10px 0 14px;
+}
+
+.preview-desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 18px;
+}
+
+.preview-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-light);
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 18px;
+}
+
+.open-modal-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: none;
+  background-color: var(--accent);
+  color: #060911;
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.open-modal-btn:hover {
+  transform: translateY(-2px);
+  background-color: var(--accent-hover);
+}
+
+/* ==================== SLIDE 3: TECHNICAL LEARNING ==================== */
+.tech-split-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 24px;
+  width: 100%;
+  max-width: 1120px;
+  align-items: stretch;
+}
+
+.skills-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.skill-item-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 14px 18px;
+  color: var(--text-light);
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.22s;
+}
+
+.skill-item-btn:hover,
+.skill-item-btn.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateX(3px);
+}
+
+.skill-code-pill {
+  font-family: monospace;
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background-color: var(--accent);
+  color: #060911;
+  font-weight: 700;
+}
+
+/* ==================== SLIDE 4: WORSHIP REPORT ==================== */
+.worship-subtitle {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-top: -12px;
+  margin-bottom: 28px;
+}
+
+.worship-layout {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 28px;
+  width: 100%;
+  max-width: 1020px;
+  align-items: center;
+}
+
+.bars-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 24px 26px;
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bar-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.12);
+  overflow: hidden;
+}
+
+.bar-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--accent);
+  transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sunnah-card-vertical {
+  background: var(--bg-surface);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.sunnah-icon {
+  font-size: 1.7rem;
+  color: var(--accent);
+}
+
+.sunnah-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.8rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.sunnah-card-vertical h4 {
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+}
+
+.sunnah-card-vertical p {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+/* ==================== SLIDE 5: SELF DEVELOPMENT ==================== */
+.growth-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  text-align: center;
+  max-width: 760px;
+  line-height: 1.45;
+  margin-bottom: 28px;
+  color: var(--text-light);
+}
+
+.growth-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  max-width: 1040px;
+  width: 100%;
+  margin-bottom: 26px;
+}
+
+.growth-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.growth-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.card-index {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.growth-card p {
+  font-size: 0.88rem;
+  color: var(--text-light);
+  line-height: 1.45;
+}
+
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.badge-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  color: var(--text-light);
+}
+
+/* ==================== SLIDE 6: BEYOND THE CLASSROOM ==================== */
+.classroom-showcase {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 44px;
+  max-width: 1000px;
+  width: 100%;
+  align-items: center;
+}
+
+.photo-frame {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+}
+
+.classroom-photo {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  background: var(--bg-surface);
+}
+
+.photo-caption {
+  display: block;
+  margin-top: 10px;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.activities-pills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.activity-pill {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 16px 20px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: border-color 0.25s, transform 0.25s;
+}
+
+.activity-pill:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.activity-pill span {
+  font-family: monospace;
+  font-size: 0.78rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ==================== SLIDE 7: THANK YOU ==================== */
+.closing-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 44px 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+  max-width: 720px;
+  width: 100%;
+}
+
+.slide-7 .thank-title {
+  font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+  margin: 22px 0 12px;
+}
+
+.slide-7 .thank-sub {
+  font-size: 0.94rem;
+  color: var(--text-muted);
+  margin-bottom: 28px;
+}
+
+.slide-7 .credit {
+  margin-bottom: 30px;
+}
+
+.slide-7 .credit .name {
+  font-size: 0.92rem;
+  letter-spacing: 0.22em;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.slide-7 .credit .school {
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  color: var(--text-muted);
+}
+
+.restart-btn {
+  background-color: var(--accent);
+  border: none;
+  border-radius: 8px;
+  color: #060911;
+  font-weight: 700;
+  padding: 13px 28px;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  transition: transform 0.25s, background-color 0.25s;
+}
+
+.restart-btn:hover {
+  transform: translateY(-2px);
+  background-color: var(--accent-hover);
+}
+
+/* ==================== MODAL ==================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 5, 10, 0.82);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 50;
+}
+
+.modal-backdrop.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-surface);
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+}
+
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.modal-badge {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.modal-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.85rem;
+  margin-top: 8px;
+}
+
+.modal-highlight {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 8px 0 14px;
+}
+
+.modal-body {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.modal-notes {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 14px;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* ==================== FOOTER CONTROLS ==================== */
+.controls {
+  position: fixed;
+  bottom: 28px;
+  left: 48px;
+  right: 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+}
+
+.page-indicator {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+}
+
+.page-indicator span {
+  color: var(--text-muted);
+}
+
+.hint-text {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: rgba(241, 245, 249, 0.38);
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.nav-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: var(--card-bg);
+  color: var(--text-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all 0.25s;
+}
+
+.nav-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .split-layout,
+  .tech-split-layout,
+  .worship-layout,
+  .classroom-showcase {
+    grid-template-columns: 1fr;
+    max-height: 66vh;
+    overflow-y: auto;
+  }
+  .split-header { flex-direction: column; align-items: flex-start; }
+}
+
+@media (max-width: 960px) {
+  .slide { padding: 36px 24px 76px; overflow-y: auto; }
+  .growth-cards-grid { grid-template-columns: repeat(2, 1fr); }
+  .activities-pills { grid-template-columns: 1fr; }
+  .slide-1 .hero-person { opacity: 0.22; right: 0; width: 240px; height: 320px; }
+  .hint-text { display: none; }
+  .controls { left: 24px; right: 24px; bottom: 18px; }
+}
+
+@media (max-width: 600px) {
+  .subjects-grid.six-subjects,
+  .skills-list,
+  .growth-cards-grid { grid-template-columns: 1fr; }
+  .closing-card { padding: 28px 22px; }
+}
