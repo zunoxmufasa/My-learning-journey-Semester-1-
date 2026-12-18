@@ -302,43 +302,43 @@ const classroomActivities = [
   {
     num: '01',
     title: 'Alhidayah Berdaya',
-    subtitle: 'Community Empowerment',
-    desc: 'Write your story, role, or reflection about Alhidayah Berdaya here.',
+    subtitle: 'empowered for the community',
+    desc: 'In this program, we learn how we can empower our surrounding community by assisting UMKM located near the school.',
     notes: ['Event category: AIS Experience', 'Edit description in script.js']
   },
   {
     num: '02',
     title: 'Alhidayah Menyapa',
     subtitle: 'Social & Outreach Program',
-    desc: 'Write your story, role, or reflection about Alhidayah Menyapa here.',
+    desc: 'In this program, we learn how to engage with our community through various social and outreach initiatives.',
     notes: ['Event category: AIS Experience', 'Edit description in script.js']
   },
   {
     num: '03',
     title: 'Alhidayah Cooking',
     subtitle: 'Culinary & Teamwork',
-    desc: 'Write your story, role, or reflection about Alhidayah Cooking here.',
+    desc: 'In this program, we learn how to prepare delicious meals while working collaboratively with our peers.',
     notes: ['Event category: AIS Experience', 'Edit description in script.js']
   },
   {
     num: '04',
     title: 'Booktalk',
     subtitle: 'Reading & Discussion',
-    desc: 'Write your story, role, or reflection about Booktalk here.',
+    desc: 'In this program, we learn how to discuss books and share our thoughts and reflections.',
     notes: ['Event category: AIS Experience', 'Edit description in script.js']
   },
   {
     num: '05',
     title: 'Mission Impossible',
     subtitle: 'Team Challenge & Problem Solving',
-    desc: 'Write your story, role, or reflection about Mission Impossible here.',
+    desc: 'In this program, we learn how to work together to overcome challenges and solve problems.',
     notes: ['Event category: AIS Experience', 'Edit description in script.js']
   },
   {
     num: '06',
     title: 'Coconut Cup',
     subtitle: 'Sports & Competition',
-    desc: 'Write your story, role, or reflection about Coconut Cup here.',
+    desc: 'In this program, we learn how to participate in sports events and competitions.',
     notes: ['Event category: AIS Experience', 'Edit description in script.js']
   }
 ];
