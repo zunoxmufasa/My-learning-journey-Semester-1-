@@ -297,6 +297,77 @@ function animateBars(active) {
   });
 }
 
+// ==================== SLIDE 6: BEYOND THE CLASSROOM ====================
+const classroomActivities = [
+  {
+    num: '01',
+    title: 'Alhidayah Berdaya',
+    subtitle: 'Community Empowerment',
+    desc: 'Write your story, role, or reflection about Alhidayah Berdaya here.',
+    notes: ['Event category: AIS Experience', 'Edit description in script.js']
+  },
+  {
+    num: '02',
+    title: 'Alhidayah Menyapa',
+    subtitle: 'Social & Outreach Program',
+    desc: 'Write your story, role, or reflection about Alhidayah Menyapa here.',
+    notes: ['Event category: AIS Experience', 'Edit description in script.js']
+  },
+  {
+    num: '03',
+    title: 'Alhidayah Cooking',
+    subtitle: 'Culinary & Teamwork',
+    desc: 'Write your story, role, or reflection about Alhidayah Cooking here.',
+    notes: ['Event category: AIS Experience', 'Edit description in script.js']
+  },
+  {
+    num: '04',
+    title: 'Booktalk',
+    subtitle: 'Reading & Discussion',
+    desc: 'Write your story, role, or reflection about Booktalk here.',
+    notes: ['Event category: AIS Experience', 'Edit description in script.js']
+  },
+  {
+    num: '05',
+    title: 'Mission Impossible',
+    subtitle: 'Team Challenge & Problem Solving',
+    desc: 'Write your story, role, or reflection about Mission Impossible here.',
+    notes: ['Event category: AIS Experience', 'Edit description in script.js']
+  },
+  {
+    num: '06',
+    title: 'Coconut Cup',
+    subtitle: 'Sports & Competition',
+    desc: 'Write your story, role, or reflection about Coconut Cup here.',
+    notes: ['Event category: AIS Experience', 'Edit description in script.js']
+  }
+];
+
+const activitiesPills = document.getElementById('activitiesPills');
+if (activitiesPills) {
+  classroomActivities.forEach(act => {
+    const pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'activity-pill';
+    pill.style.width = '100%';
+    pill.style.textAlign = 'left';
+    pill.style.cursor = 'pointer';
+    pill.innerHTML = `<span>${act.num}</span> ${act.title}`;
+
+    pill.addEventListener('click', () => {
+      openModal({
+        badge: `BEYOND THE CLASSROOM • ${act.num}`,
+        title: act.title,
+        highlight: act.subtitle,
+        body: act.desc,
+        notes: act.notes
+      });
+    });
+
+    activitiesPills.appendChild(pill);
+  });
+}
+
 // ==================== SLIDE NAVIGATION ====================
 const slides = document.querySelectorAll('.slide');
 const totalSlides = slides.length;
